@@ -10,6 +10,9 @@ from dotenv import load_dotenv
 
 LOGGER: Logger = getLogger(__name__)
 
+# The city moved its CitizenLink portal off utilitybilling.newberryfl.gov in 2025-2026
+UTILITY_BASE_URL = "https://newberryfl.citizenlink.app"
+
 
 def create_utility_provider_session(session):
     """Create a PHP session with the local utility provider.
@@ -20,7 +23,7 @@ def create_utility_provider_session(session):
     Returns:
         None
     """
-    utility_url = "https://utilitybilling.newberryfl.gov/utility/"
+    utility_url = f"{UTILITY_BASE_URL}/utility/"
     session.request("GET", utility_url, timeout=15)
 
 
@@ -34,7 +37,7 @@ def authenticate_utility_provider_session(session, auth: dict) -> bool:
     Returns:
         bool: True if the authentication was successful, False otherwise.
     """
-    utility_url = "https://utilitybilling.newberryfl.gov/citizenlink/common/common/ajax/checkLoginCredentials.php"
+    utility_url = f"{UTILITY_BASE_URL}/citizenlink/common/common/ajax/checkLoginCredentials.php"
     form_data = {
         "loginId": auth["username"],
         "passId": auth["password"],
@@ -62,8 +65,8 @@ def get_jwt_token_from_utility_provider(session) -> str | None:
     Returns:
         str | None: The JWT token if successful, None otherwise.
     """
-    # utility_url = "https://utilitybilling.newberryfl.gov/citizenlink/ubs/common/ajax/sensusFetchNewOAuthToken.php"
-    utility_url = "https://utilitybilling.newberryfl.gov/citizenlink/ubs/common/ajax/sensusFetchClientAuthorization.php"
+    # utility_url = f"{UTILITY_BASE_URL}/citizenlink/ubs/common/ajax/sensusFetchNewOAuthToken.php"
+    utility_url = f"{UTILITY_BASE_URL}/citizenlink/ubs/common/ajax/sensusFetchClientAuthorization.php"
     form_data = {
         "SITENAME": "UTILITY",
         "timeout": 60,
