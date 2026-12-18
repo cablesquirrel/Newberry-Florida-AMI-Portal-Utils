@@ -4,6 +4,13 @@ Collection of Python scripts for retrieving utility data from Newberry, Florida 
 
 ![image](https://img.shields.io/badge/Python-FFD43B?style=for-the-badge&logo=python&logoColor=blue)
 
+> [!NOTE]
+> **Looking for Home Assistant support?** Work on a Home Assistant integration (installable through HACS) continues in
+> [cablesquirrel/sensus_analytics_integration](https://github.com/cablesquirrel/sensus_analytics_integration), a fork of
+> [zestysoft/sensus_analytics_integration](https://github.com/zestysoft/sensus_analytics_integration). The fork is adding
+> Newberry's CitizenLink login and electric meter support. This repository remains a set of standalone scripts for
+> retrieving your data directly.
+
 ## 📝 Description
 
 Utilities contained within this repository were created to allow residents of Newberry, FL
